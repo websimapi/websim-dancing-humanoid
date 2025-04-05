@@ -57,154 +57,144 @@ function init() {
   grid.material.transparent = true;
   scene.add(grid);
 
-
   // Load Model
   const loader = new GLTFLoader();
-  // Using a freely available animated humanoid model from Mixamo via Sketchfab
-  // Model: "X Bot By Mixamo" (https://sketchfab.com/3d-models/x-bot-by-mixamo-0f9d5d4973554b4b9ffa99b86b4383a9)
-  // Animation: "Samba Dancing By Mixamo" (https://sketchfab.com/3d-models/samba-dancing-by-mixamo-458d70f6d8094df6995c4c2d99b8f5f1)
-  // Note: These models are just placeholders. Ideally, the user would provide a model.
-  // For this example, I'll use a generic placeholder URL which might not work long-term.
-  // It's best practice to host your own models.
-  // Let's simulate the loading process with basic geometry for now,
-  // as directly loading external complex models is prone to CORS issues and availability problems.
-
-  // Instead of loading an external model, let's create a simple placeholder humanoid
   createPlaceholderHumanoid();
-
 
   // Handle window resize
   window.addEventListener('resize', onWindowResize);
 }
 
 function createPlaceholderHumanoid() {
-    // Simple box-based humanoid placeholder
-    const material = new THREE.MeshPhongMaterial({ color: 0x00ffff });
+  const material = new THREE.MeshPhongMaterial({ color: 0x00ffff });
 
-    // Torso
-    const torsoGeometry = new THREE.BoxGeometry(0.8, 1.2, 0.4);
-    const torso = new THREE.Mesh(torsoGeometry, material);
-    torso.position.y = 1.6;
-    torso.castShadow = true;
-    torso.name = "Torso";
+  // Torso
+  const torsoGeometry = new THREE.BoxGeometry(0.8, 1.2, 0.4);
+  const torso = new THREE.Mesh(torsoGeometry, material);
+  torso.position.y = 1.6;
+  torso.castShadow = true;
+  torso.name = "Torso";
 
-    // Head
-    const headGeometry = new THREE.SphereGeometry(0.3, 32, 16);
-    const head = new THREE.Mesh(headGeometry, material);
-    head.position.y = 0.9; // Relative to torso
-    head.castShadow = true;
-    head.name = "Head";
-    torso.add(head); // Attach head to torso
+  // Head
+  const headGeometry = new THREE.SphereGeometry(0.3, 32, 16);
+  const head = new THREE.Mesh(headGeometry, material);
+  head.position.y = 0.9; 
+  head.castShadow = true;
+  head.name = "Head";
+  torso.add(head); 
 
-    // Limbs (simplified as boxes)
-    const limbMaterial = new THREE.MeshPhongMaterial({ color: 0xff00ff });
-    const armGeometry = new THREE.BoxGeometry(0.2, 1.0, 0.2);
-    const legGeometry = new THREE.BoxGeometry(0.25, 1.2, 0.25);
+  // Limbs (simplified as boxes)
+  const limbMaterial = new THREE.MeshPhongMaterial({ color: 0xff00ff });
+  const armGeometry = new THREE.BoxGeometry(0.2, 1.0, 0.2);
+  const legGeometry = new THREE.BoxGeometry(0.25, 1.2, 0.25);
 
-    // Left Arm
-    const leftArm = new THREE.Mesh(armGeometry, limbMaterial);
-    leftArm.position.set(-0.6, 0.0, 0); // Relative to torso
-    leftArm.castShadow = true;
-    leftArm.name = "LeftArm";
-    torso.add(leftArm);
+  // Left Arm
+  const leftArm = new THREE.Mesh(armGeometry, limbMaterial);
+  leftArm.position.set(-0.6, 0.0, 0); 
+  leftArm.castShadow = true;
+  leftArm.name = "LeftArm";
+  torso.add(leftArm);
 
-    // Right Arm
-    const rightArm = new THREE.Mesh(armGeometry, limbMaterial);
-    rightArm.position.set(0.6, 0.0, 0); // Relative to torso
-    rightArm.castShadow = true;
-    rightArm.name = "RightArm";
-    torso.add(rightArm);
+  // Right Arm
+  const rightArm = new THREE.Mesh(armGeometry, limbMaterial);
+  rightArm.position.set(0.6, 0.0, 0); 
+  rightArm.castShadow = true;
+  rightArm.name = "RightArm";
+  torso.add(rightArm);
 
-    // Left Leg
-    const leftLeg = new THREE.Mesh(legGeometry, limbMaterial);
-    leftLeg.position.set(-0.25, -1.2, 0); // Relative to torso
-    leftLeg.castShadow = true;
-    leftLeg.name = "LeftLeg";
-    torso.add(leftLeg);
+  // Left Leg
+  const leftLeg = new THREE.Mesh(legGeometry, limbMaterial);
+  leftLeg.position.set(-0.25, -1.2, 0); 
+  leftLeg.castShadow = true;
+  leftLeg.name = "LeftLeg";
+  torso.add(leftLeg);
 
-    // Right Leg
-    const rightLeg = new THREE.Mesh(legGeometry, limbMaterial);
-    rightLeg.position.set(0.25, -1.2, 0); // Relative to torso
-    rightLeg.castShadow = true;
-    rightLeg.name = "RightLeg";
-    torso.add(rightLeg);
+  // Right Leg
+  const rightLeg = new THREE.Mesh(legGeometry, limbMaterial);
+  rightLeg.position.set(0.25, -1.2, 0); 
+  rightLeg.castShadow = true;
+  rightLeg.name = "RightLeg";
+  torso.add(rightLeg);
 
-    model = torso; // The main part of our model is the torso
-    scene.add(model);
+  model = torso; 
+  scene.add(model);
 
-    // Basic Animation (procedural placeholder for "dance")
-    mixer = new THREE.AnimationMixer(model); // Use model (torso) as the root
+  // Basic Animation (procedural placeholder for "dance")
+  mixer = new THREE.AnimationMixer(model); 
 
-    // Create rotation keyframes for different body parts
-    const times = [0, 0.5, 1, 1.5, 2]; // Keyframe times in seconds
+  // Create rotation keyframes for different body parts
+  const times = [0, 0.5, 1, 1.5, 2]; 
 
-    // Head nodding
-    const head = model.getObjectByName('Head');
-    const headRotValues = [
-        0, 0, 0, // time 0
-        0, 0.2, 0, // time 0.5
-        0, 0, 0, // time 1
-        0, -0.2, 0, // time 1.5
-        0, 0, 0 // time 2
-    ];
-    const headRotationKF = new THREE.NumberKeyframeTrack('.children[0].rotation[y]', times, headRotValues); // Head is child 0
-
-    // Arm waving (simple rotation)
-    const leftArm = model.getObjectByName('LeftArm');
-    const rightArm = model.getObjectByName('RightArm');
-    const leftArmRotValues = [
-        0, 0, 0,       // time 0
-        0, 0, Math.PI / 4, // time 0.5
-        0, 0, 0,       // time 1
-        0, 0, 0,       // time 1.5
-        0, 0, 0        // time 2
-    ];
-    const rightArmRotValues = [
-        0, 0, 0,       // time 0
-        0, 0, 0,       // time 0.5
-        0, 0, 0,       // time 1
-        0, 0, -Math.PI / 4, // time 1.5
-        0, 0, 0        // time 2
-    ];
-    const leftArmRotationKF = new THREE.NumberKeyframeTrack('.children[1].rotation[z]', times, leftArmRotValues); // Left arm is child 1
-    const rightArmRotationKF = new THREE.NumberKeyframeTrack('.children[2].rotation[z]', times, rightArmRotValues); // Right arm is child 2
+  // Head nodding
+  const headNode = model.getObjectByName('Head'); 
+  if (!headNode) { console.error("Head node not found!"); return; }
+  const headRotValues = [
+      0, 0, 0, 
+      0, 0.2, 0, 
+      0, 0, 0, 
+      0, -0.2, 0, 
+      0, 0, 0 
+  ];
+  const headRotationKF = new THREE.NumberKeyframeTrack(`${headNode.name}.rotation[y]`, times, headRotValues.map(v => headNode.rotation.y + v)); 
 
 
-    // Leg movement (simple rotation)
-    const leftLeg = model.getObjectByName('LeftLeg');
-    const rightLeg = model.getObjectByName('RightLeg');
-     const leftLegRotValues = [
-        0, 0, 0,       // time 0
-        Math.PI/8, 0, 0, // time 0.5
-        0, 0, 0,       // time 1
-       -Math.PI/8, 0, 0, // time 1.5
-        0, 0, 0        // time 2
-    ];
-    const rightLegRotValues = [
-        0, 0, 0,       // time 0
-       -Math.PI/8, 0, 0, // time 0.5
-        0, 0, 0,       // time 1
-        Math.PI/8, 0, 0, // time 1.5
-        0, 0, 0        // time 2
-    ];
-    const leftLegRotationKF = new THREE.NumberKeyframeTrack('.children[3].rotation[x]', times, leftLegRotValues); // Left leg is child 3
-    const rightLegRotationKF = new THREE.NumberKeyframeTrack('.children[4].rotation[x]', times, rightLegRotValues); // Right leg is child 4
+  // Arm waving (simple rotation)
+  const leftArmNode = model.getObjectByName('LeftArm');
+  const rightArmNode = model.getObjectByName('RightArm');
+  if (!leftArmNode || !rightArmNode) { console.error("Arm nodes not found!"); return; }
+  const leftArmRotValues = [
+      0, 0, 0,       
+      0, 0, Math.PI / 4, 
+      0, 0, 0,       
+      0, 0, 0,       
+      0, 0, 0        
+  ];
+  const rightArmRotValues = [
+      0, 0, 0,       
+      0, 0, 0,       
+      0, 0, 0,       
+      0, 0, -Math.PI / 4, 
+      0, 0, 0        
+  ];
+  const leftArmRotationKF = new THREE.NumberKeyframeTrack(`${leftArmNode.name}.rotation[z]`, times, leftArmRotValues.map(v => leftArmNode.rotation.z + v));
+  const rightArmRotationKF = new THREE.NumberKeyframeTrack(`${rightArmNode.name}.rotation[z]`, times, rightArmRotValues.map(v => rightArmNode.rotation.z + v));
 
 
-    // Combine keyframes into a clip
-    const clip = new THREE.AnimationClip('Dance', 2, [
-        headRotationKF,
-        leftArmRotationKF,
-        rightArmRotationKF,
-        leftLegRotationKF,
-        rightLegRotationKF
-    ]);
+  // Leg movement (simple rotation)
+  const leftLegNode = model.getObjectByName('LeftLeg');
+  const rightLegNode = model.getObjectByName('RightLeg');
+  if (!leftLegNode || !rightLegNode) { console.error("Leg nodes not found!"); return; }
+  const leftLegRotValues = [
+      0, 0, 0,       
+      Math.PI/8, 0, 0, 
+      0, 0, 0,       
+      -Math.PI/8, 0, 0, 
+      0, 0, 0        
+  ];
+  const rightLegRotValues = [
+      0, 0, 0,       
+      -Math.PI/8, 0, 0, 
+      0, 0, 0,       
+      Math.PI/8, 0, 0, 
+      0, 0, 0        
+  ];
+  const leftLegRotationKF = new THREE.NumberKeyframeTrack(`${leftLegNode.name}.rotation[x]`, times, leftLegRotValues.map(v => leftLegNode.rotation.x + v));
+  const rightLegRotationKF = new THREE.NumberKeyframeTrack(`${rightLegNode.name}.rotation[x]`, times, rightLegRotValues.map(v => rightLegNode.rotation.x + v));
 
-    // Play the animation
-    const action = mixer.clipAction(clip);
-    action.play();
+
+  // Combine keyframes into a clip
+  const clip = new THREE.AnimationClip('Dance', 2, [
+      headRotationKF,
+      leftArmRotationKF,
+      rightArmRotationKF,
+      leftLegRotationKF,
+      rightLegRotationKF
+  ]);
+
+  // Play the animation
+  const action = mixer.clipAction(clip);
+  action.play();
 }
-
 
 function onWindowResize() {
   camera.aspect = window.innerWidth / window.innerHeight;
@@ -221,10 +211,5 @@ function animate() {
     mixer.update(delta);
   }
 
-  // Optional: Add some camera movement or interaction here
-  // camera.position.x = Math.sin(Date.now() * 0.0005) * 5;
-  // camera.lookAt(scene.position); // Keep looking at the center
-
   renderer.render(scene, camera);
 }
-
